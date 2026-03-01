@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>¿Cuánto me quieres?</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { overflow-y: auto; padding: 20px 0; display: block; }
+
+        .stats-container {
+            background: white;
+            width: 90%;
+            max-width: 450px;
+            margin: 20px auto;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        h1 { color: #ff4d6d; font-size: 1.5rem; margin-bottom: 25px; }
+
+        .stat-item { margin-bottom: 25px; text-align: left; }
+
+        .label-group {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        /* El slider interactivo */
+        input[type=range] {
+            width: 100%;
+            cursor: pointer;
+            accent-color: #ff4d6d;
+        }
+
+        /* Mensaje Oculto */
+        #mensaje-final {
+            display: none;
+            background: #fff0f3;
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px dashed #ff4d6d;
+            margin-top: 20px;
+            animation: popIn 0.5s ease-out;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .btn-volver {
+            display: block;
+            width: fit-content;
+            margin: 0 auto 20px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            background: rgba(0,0,0,0.2);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+        }
+
+        .heart {
+            position: fixed;
+            top: -10px;
+            font-size: 20px;
+            animation: fall linear forwards;
+            z-index: 100;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(105vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="menu.html" class="btn-volver">← Menú Principal</a>
+
+    <div class="stats-container">
+        <h1>Nivel de Amor Interactivo ❤️</h1>
+        <p style="font-size: 0.8rem; color: #888; margin-bottom: 20px;">Llena todas las barras al 100% por favoooooor</p>
+
+        <div class="stat-item">
+            <div class="label-group"><span>¿Cuánto me amas hoy?</span><span id="v1">0%</span></div>
+            <input type="range" min="0" max="100" value="0" oninput="updateVal(this, 'v1')">
+        </div>
+
+        <div class="stat-item">
+            <div class="label-group"><span>¿Qué tan guapo soy?</span><span id="v2">0%</span></div>
+            <input type="range" min="0" max="100" value="0" oninput="updateVal(this, 'v2')">
+        </div>
+
+        <div class="stat-item">
+            <div class="label-group"><span>¿Ganas de un beso?</span><span id="v3">0%</span></div>
+            <input type="range" min="0" max="100" value="0" oninput="updateVal(this, 'v3')">
+        </div>
+
+        <div class="stat-item">
+            <div class="label-group"><span>¿Me extrañas ahora?</span><span id="v4">0%</span></div>
+            <input type="range" min="0" max="100" value="0" oninput="updateVal(this, 'v4')">
+        </div>
+
+        <div id="mensaje-final">
+            <h2 style="color: #ff4d6d; margin: 0;">¡Lo sabía! 🥰</h2>
+            <p style="color: #555; font-size: 0.9rem;">Yo te quiero muchísimo más de lo que esas barritas pueden medir. Eres mi persona favorita.</p>
+        </div>
+    </div>
+
+    <script>
+        function updateVal(slider, spanId) {
+            document.getElementById(spanId).innerText = slider.value + "%";
+            checkAll();
+        }
+
+        function checkAll() {
+            const sliders = document.querySelectorAll('input[type=range]');
+            let allFull = true;
+            sliders.forEach(s => {
+                if (parseInt(s.value) < 100) allFull = false;
+            });
+
+            if (allFull) {
+                document.getElementById('mensaje-final').style.display = 'block';
+                lanzarCorazones();
+            }
+        }
+
+        function lanzarCorazones() {
+            for(let i=0; i<30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.innerText = '❤️';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                    document.body.appendChild(heart);
+                }, i * 150);
+            }
+        }
+    </script>
+
+</body>
+</html>

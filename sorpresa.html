@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Una nota para ti</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            overflow-y: auto;
+            padding: 40px 0;
+            display: block;
+        }
+
+        .carta {
+            background: #fff;
+            width: 85%;
+            max-width: 550px;
+            margin: 0 auto;
+            padding: 40px;
+            border-radius: 2px; /* Estilo papel */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            position: relative;
+            text-align: left;
+            line-height: 1.8;
+            color: #333;
+            border-top: 8px solid #ff4d6d;
+        }
+
+        .carta h2 {
+            color: #ff4d6d;
+            text-align: center;
+            margin-bottom: 30px;
+            font-family: 'Georgia', serif;
+        }
+
+        .firma {
+            text-align: right;
+            margin-top: 30px;
+            font-weight: bold;
+            font-style: italic;
+        }
+
+        .seccion-respuesta {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .btn-responder {
+            background: #25d366; /* Color WhatsApp */
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-responder:hover {
+            transform: translateY(-3px);
+            background: #20ba5a;
+        }
+
+        .btn-volver {
+            display: block;
+            width: fit-content;
+            margin: 0 auto 30px;
+            color: white;
+            text-decoration: none;
+            background: rgba(0,0,0,0.2);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="menu.html" class="btn-volver">← Volver al Menú</a>
+
+    <div class="carta">
+        <h2>Para mi macetitaaaa... ❤️</h2>
+        
+        <p>Antes de que termines de ver este pequeño espacio que construí para ti, quería aprovechar para decirte algo importante.</p>
+        
+        <p>Sé que a veces las cosas no salen como esperamos y que puedo cometer errores. Por eso, <b>quería pedirte una disculpa sincera</b> por cualquier momento en el que no estuve a la altura o te hice sentir mal. Mi intención siempre es verte sonreír y ser tu lugar seguro.</p>
+        
+        <p>Este sistema es solo una pequeña forma de demostrarte que, aunque estemos ocupados con el trabajo o el estudio, siempre estás en mi mente y en mi corazón. Eres muy importante en mi vida.</p>
+
+        <div class="firma">Con todo mi amor, el mejor elemento.</div>
+
+        <div class="seccion-respuesta">
+            <hr style="border: 0; border-top: 1px solid #eee; margin-bottom: 25px;">
+            <p style="font-size: 0.9rem; color: #666; margin-bottom: 20px;">¿Te gustó el detalle? Házmelo saber aquí:</p>
+            <a href="#" class="btn-responder" onclick="enviarRespuesta()">¡Me encantó! ❤️</a>
+        </div>
+    </div>
+
+    <script>
+        function enviarRespuesta() {
+            const miTelefono = "51928567302"; // Tu número
+            const mensaje = encodeURIComponent("¡Amor! Acabo de ver la sorpresa. Me encantó muchísimo el detalle, gracias por estar presente siempre. ❤️");
+            window.location.href = "https://wa.me/" + miTelefono + "?text=" + mensaje;
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,78 @@
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.card, .menu-container {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    width: 320px;
+}
+
+.menu-container {
+    width: 80%;
+    max-width: 600px;
+}
+
+.icon { font-size: 3rem; margin-bottom: 10px; }
+
+h1 { color: #ff4d6d; margin-bottom: 10px; }
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 20px 0;
+    border: 2px solid #eee;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+button {
+    background: #ff4d6d;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+}
+
+.error-msg {
+    color: #ff4d6d;
+    display: none;
+    font-size: 0.8rem;
+    margin-top: 15px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.option-card {
+    background: #fff0f3;
+    padding: 20px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 1px solid #ff4d6d;
+}
+
+.option-card:hover {
+    background: #ff4d6d;
+    color: white;
+    transform: scale(1.05);
+}
+
+.option-card span { font-size: 2rem; }
